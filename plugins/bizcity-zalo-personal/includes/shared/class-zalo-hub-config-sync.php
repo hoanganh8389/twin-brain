@@ -157,6 +157,8 @@ final class BizCity_Zalo_Hub_Config_Sync {
 
 	/** Five-minute safety net: cheap when the site has no zalo-hub number, a hash compare when nothing changed. */
 	public static function tick(): void {
+		// [2026-12-07 11:55 PM Johnny Chu - Chu Hoàng Anh] PHASE-0.153 S153-Q1 — a site without a Zalo number still needs its web home on the cell (the cell reads its Kho through it)
+		if ( class_exists( 'BizCity_Twin_Web_Home' ) && method_exists( 'BizCity_Twin_Web_Home', 'kick' ) ) { BizCity_Twin_Web_Home::kick(); }
 		if ( ! self::has_accounts() ) { return; }
 		self::run( false );
 	}
